@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#132a1c" />
+  <title>Fındık Dağı — 1 Milyar Fındık 3D Otomasyon Oyunu</title>
+  <meta name="description" content="1. şahıs 3D fındık kırma ve otomasyon oyunu! Dev fındık dağından 1 milyar fındığı topla, kütük örste kır, çıraklar ve makineler kur, Karadeniz çikolata tesisine büyüt." />
+  <meta property="og:title" content="Fındık Dağı — 1 Milyar Fındık 3D" />
+  <meta property="og:description" content="Haydin yöğmiyiciler! 1. şahıs 3D fındık kırma ve otomasyon oyununu tarayıcıda hemen oyna." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body data-mode="portal">
+  <!-- Full-Viewport Live 3D World Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container"></div>
+
+  <!-- =========================================================
+       DEDICATED TURKISH GAME WEBSITE PORTAL
+       ========================================================= -->
+  <div id="site-portal">
+    <header class="site-nav">
+      <a class="nav-brand" href="#hero">
+        <span class="brand-nut">🌰</span>
+        <div>
+          <strong>FINDIK DAĞI</strong>
+          <small>1 Milyar Fındık • 3D</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#nasil">Nasıl Oynanır</a>
+        <a href="#aletler">Aletler &amp; Makineler</a>
+        <a href="#basarimlar">Başarımlar</a>
+        <a href="#paylas">Paylaş &amp; Ayarlar</a>
+      </nav>
+      <button class="btn-nav-play" data-action="play">HEMEN OYNA</button>
+    </header>
+
+    <main class="portal-content">
+      <!-- HERO SECTION -->
+      <section id="hero" class="hero-section">
+        <div class="hero-card">
+          <div class="hero-eyebrow">KARADENİZ HARMAN YERİ • 1. ŞAHIS 3D</div>
+          <h1>1 Milyar Fındığı<br /><span>Elinle Kır, Fabrikanı Kur!</span></h1>
+          <p class="hero-desc">
+            Tokmakla başla, küçük çizgili fındıkları kütük örste parçala, kırmızı tezgâhta sat.
+            Çıraklarını kendi masalarıyla yerleştir, deposu boşalınca duran gerçek makineler kur,
+            arkandan <b>“Haydin yöğmiyiciler!”</b> diye bağıran Çavuş Dayı eşliğinde dağı erit!
+          </p>
+
+          <div class="hero-stats">
+            <div class="h-stat">
+              <span class="h-label">DAĞDA KALAN</span>
+              <strong id="hero-remaining">1.000.000.000</strong>
+            </div>
+            <div class="h-stat">
+              <span class="h-label">KIRILAN FINDIK</span>
+              <strong id="hero-cracked">0</strong>
+            </div>
+            <div class="h-stat">
+              <span class="h-label">KASA</span>
+              <strong id="hero-money">₺0</strong>
+            </div>
+          </div>
+
+          <div class="hero-progress-wrap">
+            <div id="hero-progress-bar" class="hero-progress-fill"></div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary-xl" data-action="play">
+              <span>▶</span> HEMEN OYNA
+            </button>
+            <a class="btn-secondary-xl" href="#nasil">Nasıl Oynanır?</a>
+          </div>
+          <div class="hero-meta">
+            <span>💻 PC (WASD + Fare)</span>
+            <span>📱 Mobil (Dokunmatik Joystick)</span>
+            <span>💾 Otomatik Kayıt</span>
+            <span>🔊 3D Yönlü Türkçe Ses</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY & CONTROLS -->
+      <section id="nasil" class="portal-section">
+        <div class="sec-head">
+          <span class="sec-kicker">REHBER</span>
+          <h2>Nasıl Oynanır &amp; Kontroller</h2>
+          <p>Gerçekçi lojistik: Hiçbir makine kendi kendine fındık almaz. Ya sen doldurursun ya başına işçi tutarsın!</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Dağdan Topla</h3>
+            <p>Dev fındık dağının yanına yürüyüp çuvalına küçük çizgili kabuklu fındık doldur.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Kütük Örste Kır</h3>
+            <p>Elindeki tokmak, çekiç veya balyozla kütük örse gelip fındıkları çıtır çıtır kır.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Kırmızı Tezgâhta Sat</h3>
+            <p>Fındık içlerini tüccara teslim edip ₺ kazan. Havalı çekiçle doğrudan dağı kır!</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h3>Makine &amp; İşçi Kur</h3>
+            <p>Çırak kendi masasıyla dağa gidip taşır. Makineleri elinle yerleştir, <b>[F]</b> ile doldur veya <b>[H]</b> ile taşıyıcı işçi tut!</p>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="ctrl-box">
+            <h4>💻 Bilgisayar Kontrolleri</h4>
+            <ul>
+              <li><kbd>W A S D</kbd> Yürü (<kbd>Shift</kbd> koş, <kbd>Space</kbd> zıpla)</li>
+              <li><kbd>Fare</kbd> Etrafa bak (sürükle veya tıkla-kilitle)</li>
+              <li><kbd>Sol Tık</kbd> / <kbd>E</kbd> Topla • Örste Kır • Sat • Yerleştir</li>
+              <li><kbd>F</kbd> Makine Deposunu Doldur / Çuvala Ham Fındık Al</li>
+              <li><kbd>H</kbd> Makine Başına Taşıyıcı İşçi Tut</li>
+              <li><kbd>B</kbd> Dükkân • <kbd>1-7</kbd> Alet Değiştir • <kbd>R</kbd> Döndür</li>
+            </ul>
+          </div>
+          <div class="ctrl-box">
+            <h4>📱 Telefon / Tablet Kontrolleri</h4>
+            <ul>
+              <li><b>Sol Yarı</b> Parmağını sürükleyerek yürü (Sanal Joystick)</li>
+              <li><b>Sağ Yarı</b> Parmağını sürükleyerek etrafa bak</li>
+              <li><b>ÇALIŞ</b> Büyük yuvarlak tuşa basılı tutarak topla / kır / sat</li>
+              <li><b>DOLDUR / İŞÇİ TUT</b> Makine yanına gelince otomatik aktifleşir</li>
+              <li><b>Yerleştirme</b> Yeşil alanı bul, <b>KOY</b> ve <b>DÖNDÜR</b> ile yerleştir</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLS & AUTOMATION ENCYCLOPEDIA -->
+      <section id="aletler" class="portal-section">
+        <div class="sec-head">
+          <span class="sec-kicker">KATALOG</span>
+          <h2>El Aletleri (1. Şahıs)</h2>
+          <p>Her alet parmaklı ellerinle kavranır ve kendine özgü 3D animasyonuyla çalışır.</p>
+        </div>
+        <div id="site-tools-grid" class="catalog-grid"></div>
+
+        <div class="sec-head" style="margin-top:46px">
+          <span class="sec-kicker">OTOMASYON</span>
+          <h2>Çırak, Makineler &amp; Çikolata Tesisi</h2>
+          <p>Her üniteyi 3D harman yerine kendi ellerinle yerleştirirsin. Depo boşalınca makine durur!</p>
+        </div>
+        <div id="site-auto-grid" class="catalog-grid"></div>
+      </section>
+
+      <!-- ACHIEVEMENTS & STATS -->
+      <section id="basarimlar" class="portal-section">
+        <div class="sec-head">
+          <span class="sec-kicker">İLERLEME</span>
+          <h2>Başarımlar &amp; Harman İstatistikleri</h2>
+        </div>
+        <div class="mini-stats-row">
+          <div><small>Kurulu Ünite</small><b id="stat-machines">0</b></div>
+          <div><small>Çalışan İşçi</small><b id="stat-workers">0</b></div>
+          <div><small>Toplam Kazanç</small><b id="stat-earned">₺0</b></div>
+          <div><small>Başarım</small><b id="stat-ach">0/12</b></div>
+          <div><small>Oyun Süresi</small><b id="stat-time">0 dk</b></div>
+          <div><small>Çavuş Dayı</small><b id="stat-shouts">0</b></div>
+        </div>
+        <div id="site-achievements-grid" class="ach-grid"></div>
+      </section>
+
+      <!-- SHARE & SETTINGS -->
+      <section id="paylas" class="portal-section">
+        <div class="dual-panel">
+          <div class="panel-card">
+            <span class="sec-kicker">PAYLAŞ</span>
+            <h3>Arkadaşlarına Gönder!</h3>
+            <p>Bu bağlantı tamamen ücretsiz ve herkese açık. Herkes kendi tarayıcısında 1 milyarlık dağı eritebilir.</p>
+            <div class="share-btns">
+              <button id="btn-copy-link" class="btn-share-copy">🔗 Linki Kopyala</button>
+              <button id="btn-whatsapp-share" class="btn-share-wa">💬 WhatsApp’ta Paylaş</button>
+            </div>
+            <div class="shout-preview-box">
+              <div>
+                <strong>“Haydin yöğmiyiciler!”</strong>
+                <small>Çavuş Dayı’nın 3D yönlü sesini dene (+%15 hız morali)</small>
+              </div>
+              <button id="btn-shout-now" class="btn-shout-test">🔊 Bağırt</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="sec-kicker">AYARLAR</span>
+            <h3>Grafik, Ses &amp; Kayıt</h3>
+            <div class="setting-row">
+              <label for="set-graphics">Grafik Kalitesi</label>
+              <select id="set-graphics">
+                <option value="high">Yüksek (2800 fındık + Gölgeler)</option>
+                <option value="medium">Orta (Dengeli)</option>
+                <option value="low">Düşük (Telefon Dostu)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="set-sfx-vol">Efekt &amp; Ses Seviyesi</label>
+              <input id="set-sfx-vol" type="range" min="0" max="1" step="0.05" value="0.75" />
+            </div>
+            <div class="setting-row">
+              <label for="set-mouse-sens">Bakış Hassasiyeti</label>
+              <input id="set-mouse-sens" type="range" min="0.4" max="2.2" step="0.1" value="1.0" />
+            </div>
+            <div class="setting-row">
+              <label for="set-voice-enabled">Çavuş Dayı Sesleri</label>
+              <input id="set-voice-enabled" type="checkbox" checked />
+            </div>
+            <button id="btn-reset-save" class="btn-danger-outline">Kaydı Sıfırla</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><b>FINDIK DAĞI 3D</b> • Karadeniz Harman Yeri Otomasyon Simülasyonu • Tarayıcıda kuruluma gerek olmadan çalışır.</p>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       IN-GAME FIRST-PERSON HUD
+       ========================================================= -->
+  <div id="hud-overlay" class="hidden">
+    <!-- Top Progress Bar -->
+    <div class="hud-top">
+      <div class="hud-mountain-card">
+        <div class="hm-row">
+          <span class="hm-title">🌰 DAĞDA KALAN</span>
+          <strong id="hud-remaining">1.000.000.000</strong>
+          <span id="hud-pct" class="hm-pct">%0.00</span>
+        </div>
+        <div class="hm-bar"><div id="hud-progress-bar" class="hm-bar-fill"></div></div>
+      </div>
+
+      <div class="hud-right-pills">
+        <div class="hud-pill money-pill">
+          <small>KASA</small>
+          <strong id="hud-money">₺0</strong>
+        </div>
+        <div class="hud-pill rate-pill">
+          <small>HIZ</small>
+          <strong id="hud-rate">0/sn</strong>
+        </div>
+        <div id="hud-morale-pill" class="hud-pill morale-pill hidden">
+          <small>MORAL +%15</small>
+          <strong id="hud-morale-sec">6s</strong>
+        </div>
+        <button id="btn-shout-hud" class="hud-icon-btn" title="Çavuş Dayı">📢</button>
+        <button id="btn-shop" class="hud-btn-shop">🏪 Dükkân <kbd>B</kbd></button>
+        <button id="btn-portal" class="hud-icon-btn" title="Ana Sayfa / Ayarlar">🏠</button>
+      </div>
+    </div>
+
+    <!-- Foreman Directional Speech Bubble -->
+    <div id="foreman-bubble" class="foreman-bubble hidden">Çavuş Dayı: "Haydin yöğmiyiciler!"</div>
+
+    <!-- Crosshair & Center Context Prompt -->
+    <div class="crosshair"></div>
+    <div id="context-prompt" class="context-prompt hidden">
+      <div id="ctx-main" class="ctx-main"></div>
+      <div id="ctx-sub" class="ctx-sub"></div>
+    </div>
+
+    <!-- Placement Controls Bar -->
+    <div id="placement-bar" class="placement-bar hidden">
+      <button id="btn-place-confirm" class="pb-btn pb-ok">✓ KOY</button>
+      <button id="btn-place-rotate" class="pb-btn pb-rot">⟳ DÖNDÜR (R)</button>
+      <button id="btn-place-cancel" class="pb-btn pb-cancel">✕ İPTAL</button>
+    </div>
+
+    <!-- Bottom Left: Sack & Warehouse & Active Tool -->
+    <div class="hud-bottom-left">
+      <div class="sack-card">
+        <div class="sc-line">
+          <span>🧺 Çuval (Ham: <b id="hud-sack-raw">0</b> | İç: <b id="hud-sack-kernel">0</b>)</span>
+          <small>/ <span id="hud-sack-cap">25</span></small>
+        </div>
+        <div class="sack-bar"><div id="hud-sack-bar" class="sack-bar-fill"></div></div>
+        <div class="sc-line sub">
+          <span>🏭 Depo İç: <b id="hud-warehouse">0</b></span>
+          <button id="btn-sell-quick" class="btn-sell-chip hidden">Sat</button>
+        </div>
+      </div>
+      <div class="tool-pill">
+        <strong id="hud-tool-name">Tokmak</strong>
+        <span id="hud-tool-badge">Kütük Örs</span>
+      </div>
+    </div>
+
+    <!-- Mobile Virtual Joystick Visual -->
+    <div id="mobile-joy-base" class="mobile-joy-base">
+      <div id="mobile-joy-knob" class="mobile-joy-knob"></div>
+    </div>
+
+    <!-- Bottom Right: Action Buttons (great on mobile & clickable on desktop) -->
+    <div class="hud-bottom-right">
+      <div class="mob-sec-row">
+        <button id="mob-btn-fill" class="mob-mini-btn">DOLDUR [F]</button>
+        <button id="mob-btn-hire" class="mob-mini-btn hire">İŞÇİ [H]</button>
+      </div>
+      <button id="mob-btn-work" class="mob-work-btn">ÇALIŞ</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       IN-GAME SHOP MODAL
+       ========================================================= -->
+  <div id="shop-modal" class="modal-backdrop hidden">
+    <div class="shop-window">
+      <div class="shop-header">
+        <div>
+          <h2>Harman Dükkânı</h2>
+          <small>Kasa: <strong id="shop-money-val">₺0</strong></small>
+        </div>
+        <button id="btn-shop-close" class="btn-close">✕</button>
+      </div>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-tab="tools">El Aletleri</button>
+        <button class="shop-tab" data-tab="auto">Otomasyon &amp; Çırak</button>
+        <button class="shop-tab" data-tab="upgrades">Geliştirmeler</button>
+      </div>
+      <div id="shop-body" class="shop-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
